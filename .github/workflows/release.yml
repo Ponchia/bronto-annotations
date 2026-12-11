@@ -155,6 +155,7 @@ jobs:
           set -euo pipefail
           node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/annotations-publisher"
           node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.tap"
 
       - name: Install
         run: npm ci --ignore-scripts
@@ -172,7 +173,11 @@ jobs:
             dist_tag=latest
           fi
           echo "Publishing $version to dist-tag '$dist_tag'"
-          node "${RUNNER_TEMP}/annotations-publisher/source/bin/npm-cli.js" publish --ignore-scripts --provenance --access public --tag "$dist_tag"
+          package_dir="$(mktemp -d "${RUNNER_TEMP}/publisher-package.XXXXXX")"
+          node "${RUNNER_TEMP}/annotations-publisher/publisher-cli.cjs" pack --ignore-scripts --json --pack-destination "$package_dir" > "$package_dir/pack.json"
+          archive="$package_dir/ponchia-annotations-$version.tgz"
+          test -f "$archive"
+          node "${RUNNER_TEMP}/annotations-publisher/publisher-cli.cjs" publish --ignore-scripts --provenance --access public --tag "$dist_tag" --registry https://registry.npmjs.org "$archive"
 
       - name: Record npm registry state
         continue-on-error: true
@@ -321,6 +326,7 @@ jobs:
           set -euo pipefail
           node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/annotations-publisher"
           node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.tap"
 
       - name: Apply the dist-tag policy (npm OIDC)
         env:

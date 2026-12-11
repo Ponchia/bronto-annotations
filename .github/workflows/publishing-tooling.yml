@@ -37,6 +37,7 @@ jobs:
           set -euo pipefail
           node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/annotations-publisher"
           node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.tap"
       - name: Retain publisher audit even on failure
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
