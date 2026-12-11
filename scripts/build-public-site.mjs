@@ -597,6 +597,8 @@ for (const name of exampleNames) {
   const demoHtml = await readFile(demoPath, 'utf8');
   await writeFile(demoPath, injectDemoNavigation(demoHtml, exampleCatalog[name]));
 }
+// Copy ownership verification after HTML transformations so its body stays exact.
+await copyFile(join(root, 'site', 'googlecd800168743a1e13.html'), join(out, 'googlecd800168743a1e13.html'));
 await writeFile(join(out, 'release-status.json'), JSON.stringify(releaseStatus, null, 2) + '\n');
 console.log(
   'Public site built: ' +
