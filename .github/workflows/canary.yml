@@ -105,6 +105,7 @@ jobs:
           set -euo pipefail
           node publisher/scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/annotations-publisher"
           node publisher/scripts/source-publisher.mjs audit "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.json"
+          node publisher/scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.tap"
       - name: Download verified archive from this workflow run
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
@@ -115,7 +116,7 @@ jobs:
           set -euo pipefail
           archives=(canary-package/*.tgz)
           test "${#archives[@]}" -eq 1
-          node "${RUNNER_TEMP}/annotations-publisher/source/bin/npm-cli.js" publish --tag canary --registry https://npm.pkg.github.com --ignore-scripts "${archives[0]}"
+          node "${RUNNER_TEMP}/annotations-publisher/publisher-cli.cjs" publish --tag canary --registry https://npm.pkg.github.com --ignore-scripts "${archives[0]}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

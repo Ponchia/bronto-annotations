@@ -111,6 +111,7 @@ jobs:
           set -euo pipefail
           node scripts/source-publisher.mjs prepare "${RUNNER_TEMP}/annotations-publisher"
           node scripts/source-publisher.mjs audit "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.json"
+          node scripts/source-publisher.mjs compatibility "${RUNNER_TEMP}/annotations-publisher" "${RUNNER_TEMP}/publisher-audit.tap"
 
       - name: Verify immutable public registry tarball bytes
         env:

@@ -77,7 +77,15 @@ assert(
   'All twelve actual Vite example fixtures must be published',
 );
 
-const pages = [...existing].filter((x) => extname(x) === '.html');
+const verificationFile = 'googlecd800168743a1e13.html';
+assert.equal(
+  await readFile(join(target, verificationFile), 'utf8'),
+  'google-site-verification: googlecd800168743a1e13.html',
+  'Search ownership verification must not acquire page markup or version notices',
+);
+const pages = [...existing].filter(
+  (x) => extname(x) === '.html' && x !== verificationFile,
+);
 let links = 0;
 const anchors = new Map();
 const fragmentLinks = [];
