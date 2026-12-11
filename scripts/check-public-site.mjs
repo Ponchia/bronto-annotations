@@ -3,6 +3,8 @@
  * smoke test. The checker is deliberately independent of GitHub availability.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { audienceConfig } from '../site/audience-config.mjs';
 import { readFile, stat, readdir } from 'node:fs/promises';
 import { resolve, dirname, relative, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +43,11 @@ const required = [
   'examples/index.html',
   'favicon.svg',
   'site.css',
+  'privacy/index.html',
+  'audience-client.js',
+  'audience-config.mjs',
+  'audience-init.js',
+  'audience.css',
   'media/social.jpg',
   ...examples.map((x) => 'examples/' + x + '/index.html'),
 ];
@@ -129,18 +136,26 @@ for (const rel of pages) {
     assert(disclosure.textContent.includes('Publication of this source is not confirmed'));
     assert(!offersInstall(disclosure.textContent, published.sourceVersion));
   }
-  // Only the public editorial site is instrumented; package and independent
-  // interactive example fixtures must not inherit website analytics.
+  // The existing Cloudflare beacon stays on the editorial pages. The restricted
+  // initializer is added only to public artifacts, never to the npm runtime.
   const editorial = rel === 'index.html' || rel.startsWith('docs/') || rel === 'examples/index.html';
   const beacons = [...html.querySelectorAll('script')].filter((node) =>
     node.textContent.includes('static.cloudflareinsights.com/beacon.min.js'),
   );
-  assert.equal(beacons.length, Number(editorial), 'Unexpected analytics script in ' + rel);
-  if (editorial) {
+  const cloudflareExpected = editorial && !audienceConfig.enabled;
+  assert.equal(beacons.length, Number(cloudflareExpected), 'Unexpected analytics script in ' + rel);
+  if (cloudflareExpected) {
     assert.match(beacons[0].textContent, /window\.location\.hostname === 'ponchia\.github\.io'/);
     assert.match(beacons[0].textContent, /window\.location\.pathname\.startsWith\('\/bronto-annotations\/\'\)/);
     assert.match(beacons[0].textContent, /beacon\.setAttribute\('data-cf-beacon'/);
   }
+
+  const audienceLoaders = [...html.querySelectorAll('script[type="module"][src]')]
+    .filter((node) => node.getAttribute('src').endsWith('audience-init.js'));
+  assert.equal(audienceLoaders.length, 1, 'One restricted public-site initializer required: ' + rel);
+  assert.equal(html.querySelectorAll('[data-audience-preference]').length, 1,
+    'Every public direct entry needs one footer preference host: ' + rel);
+  assert(html.querySelector('footer a[href$="privacy/"]'), 'Missing footer privacy link: ' + rel);
 
   // Actual example fixtures have their own layout contract, and source links
   // are on the editorial pages rather than the test fixture itself.
@@ -151,8 +166,8 @@ for (const rel of pages) {
     assert.equal(html.querySelectorAll('.docs-sidebar a[href$="/e2e-plan.html"]').length, 0,
       'Historical scope must not enter current guide navigation: ' + rel);
     assert.equal(
-      html.querySelectorAll('script').length, 1,
-      'Generated Markdown must not add scripts beyond the approved analytics loader: ' + rel,
+      html.querySelectorAll('script').length, 1 + Number(cloudflareExpected),
+      'Generated Markdown must not add scripts beyond the approved analytics loaders: ' + rel,
     );
     assert.equal(
       html.querySelectorAll('iframe,object,embed,form').length,
@@ -321,6 +336,17 @@ assert(
 );
 index.window.close();
 const sitemap = await readFile(join(target, 'sitemap.xml'), 'utf8');
+const measuredPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((match) => new URL(match[1]).pathname)
+  .filter((path) => path !== '/bronto-annotations/privacy/');
+assert.deepEqual([...audienceConfig.paths].sort(), measuredPaths.sort(),
+  'Public measurement paths must match canonical site pages; privacy is excluded');
+assert.equal(
+  createHash('sha256').update(await readFile(join(target, 'audience-client.js'))).digest('hex'),
+  'c619357d0aca700c77f21797b3df8986666992e94f99e8f5682a776ca5eec891',
+  'Keep the reviewed restricted client byte-identical',
+);
+
 assert(sitemap.includes(hostname + 'docs/context-quickstart.html'));
 assert(sitemap.includes(hostname + 'examples/svg-basic/'));
 for (const name of imageNames) {

@@ -22,14 +22,16 @@
         "site/main.ts",
         "src/d3/index.ts",
         "test/api-contract-consumer.tsx",
-        "test/react/api.types.tsx"
+        "test/react/api.types.tsx",
+        "site/audience-init.js",
+        "site/docs.js"
       ],
       "project": [
         "src/**/*.{ts,tsx}",
         "test/**/*.{ts,tsx}",
         "examples/**/*.{ts,tsx}",
         "scripts/**/*.mjs",
-        "site/**/*.ts"
+        "site/**/*.{ts,js,mjs}"
       ]
     }
   }
