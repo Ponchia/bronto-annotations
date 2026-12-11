@@ -335,6 +335,9 @@ assert(
   'Maintained first-user guides must lead the documentation index',
 );
 index.window.close();
+const privacyNotice = await readFile(join(target, 'privacy/index.html'), 'utf8');
+assert.equal(privacyNotice.includes('Intermediate observations are removed after daily aggregation'), audienceConfig.enabled);
+assert.equal(privacyNotice.includes('currently use Cloudflare Web Analytics'), !audienceConfig.enabled);
 const sitemap = await readFile(join(target, 'sitemap.xml'), 'utf8');
 const measuredPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => new URL(match[1]).pathname)

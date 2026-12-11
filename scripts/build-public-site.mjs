@@ -574,7 +574,7 @@ await writeFile(
     canonical: baseUrl + 'privacy/',
     prefix: '../',
     analytics: false,
-    body: await readFile(join(root, 'site/privacy.html'), 'utf8'),
+    body: await readFile(join(root, audienceConfig.enabled ? 'site/privacy-active.html' : 'site/privacy.html'), 'utf8'),
   }),
 );
 pages.push('privacy/');

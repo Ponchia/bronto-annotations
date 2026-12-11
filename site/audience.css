@@ -36,3 +36,14 @@
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.site-footer:has(.audience-control) { flex-wrap: wrap; }
+.site-footer small:has(.audience-control) {
+  flex-basis: 100%;
+  max-width: none;
+  text-align: left;
+}
+.site-footer [data-audience-preference]:has(.audience-control) {
+  display: block;
+  margin-top: 12px;
+}
