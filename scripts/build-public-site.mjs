@@ -21,6 +21,7 @@ import { JSDOM } from 'jsdom';
 import createDOMPurify from 'dompurify';
 import { injectReleaseNotice, siteReleaseStatus } from './site-release.mjs';
 import { injectDemoNavigation } from './demo-navigation.mjs';
+import { audienceConfig } from '../site/audience-config.mjs';
 
 const exec = promisify(execFile);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -89,7 +90,7 @@ const baseUrl = 'https://ponchia.github.io/bronto-annotations/';
 // Host-and-path-limited analytics for public GitHub Pages only. The npm
 // package, Vite example fixtures, local builds and other Ponchia sites remain
 // uninstrumented. Cloudflare Web Analytics uses no visitor tracking cookies.
-const publicAnalyticsBeacon = `<script>
+const publicAnalyticsBeacon = audienceConfig.enabled ? '' : `<script>
   if (window.location.hostname === 'ponchia.github.io' && window.location.pathname.startsWith('/bronto-annotations/')) {
     const beacon = document.createElement('script');
     beacon.type = 'module';
@@ -228,8 +229,9 @@ function footer(prefix) {
     '<a href="https://github.com/Ponchia/bronto-annotations">GitHub</a>' +
     '<a href="https://www.npmjs.com/package/@ponchia/annotations">npm</a>' +
     '<a href="https://brontolotto.observer/">Maintainer</a>' +
-    '<a href="https://ko-fi.com/ponchia">Support on Ko-fi</a></nav>' +
-    '<small>MIT licensed</small></footer>'
+    '<a href="https://ko-fi.com/ponchia">Support on Ko-fi</a>' +
+    '<a href="' + prefix + 'privacy/">Privacy</a></nav>' +
+    '<small>MIT licensed <span data-audience-preference></span></small></footer>'
   );
 }
 function shell({
@@ -239,6 +241,7 @@ function shell({
   prefix,
   body,
   searchScript = false,
+  analytics = true,
 }) {
   return (
     '<!doctype html><html lang="en"><head><meta charset="utf-8"/>' +
@@ -265,7 +268,7 @@ function shell({
     body +
     '</main>' +
     footer(prefix) +
-    publicAnalyticsBeacon +
+    (analytics ? publicAnalyticsBeacon : '') +
     (searchScript
       ? '<script src="' + prefix + 'docs.js" defer></script>'
       : '') +
@@ -295,6 +298,9 @@ await copyFile(join(root, 'site/site.css'), join(out, 'site.css'));
 await copyFile(join(root, 'site/favicon.svg'), join(out, 'favicon.svg'));
 await cp(join(root, 'site/media'), join(out, 'media'), { recursive: true });
 await copyFile(join(root, 'site/docs.js'), join(out, 'docs.js'));
+for (const name of ['audience-client.js', 'audience-config.mjs', 'audience-init.js', 'audience.css']) {
+  await copyFile(join(root, 'site', name), join(out, name));
+}
 await copyFile(join(root, 'scripts/demo-navigation.css'), join(out, 'demo-navigation.css'));
 
 const pages = [];
@@ -559,6 +565,19 @@ await writeFile(
   }),
 );
 pages.push('examples/');
+await mkdir(join(out, 'privacy'), { recursive: true });
+await writeFile(
+  join(out, 'privacy/index.html'),
+  shell({
+    title: 'Privacy',
+    description: 'Privacy, hosting and website statistics for Bronto Annotations.',
+    canonical: baseUrl + 'privacy/',
+    prefix: '../',
+    analytics: false,
+    body: await readFile(join(root, audienceConfig.enabled ? 'site/privacy-active.html' : 'site/privacy.html'), 'utf8'),
+  }),
+);
+pages.push('privacy/');
 await writeFile(
   join(out, 'robots.txt'),
   'User-agent: *\nAllow: /\nSitemap: ' + baseUrl + 'sitemap.xml\n',
@@ -575,6 +594,17 @@ await writeFile(
 );
 // Version notices cover editorial pages AND independently linked compiled demos.
 // Keep this after compilation: example source/runtime packages stay untouched.
+function injectAudience(html, prefix) {
+  const extraFooter = html.includes('data-audience-preference')
+    ? ''
+    : '<footer class="audience-footer"><a href="' + prefix +
+      'privacy/">Privacy</a> <span data-audience-preference></span></footer>';
+  return html
+    .replace('</head>', '<link rel="stylesheet" href="' + prefix + 'audience.css"></head>')
+    .replace('</body>', extraFooter + '<script type="module" src="' + prefix +
+      'audience-init.js"></script></body>');
+}
+
 async function stampVersions(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = join(directory, entry.name);
@@ -585,7 +615,8 @@ async function stampVersions(directory) {
       if (file === landingPath) {
         html = html.replaceAll('npm install @ponchia/annotations', releaseStatus.stableInstall);
       }
-      await writeFile(file, injectReleaseNotice(html, releaseStatus, depth ? '../'.repeat(depth) : './'));
+      const prefix = depth ? '../'.repeat(depth) : './';
+      await writeFile(file, injectAudience(injectReleaseNotice(html, releaseStatus, prefix), prefix));
     }
   }
 }

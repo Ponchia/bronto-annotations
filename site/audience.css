@@ -1,0 +1,49 @@
+/* Public website chrome only; never included in the npm runtime. */
+.audience-footer {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  border-top: 1px solid #a9b9c0;
+  background: #f6f7f6;
+  color: #183540;
+  font: 14px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.audience-footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+[data-audience-preference] .audience-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+[data-audience-preference] button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-audience-preference] button:focus-visible,
+.audience-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.site-footer:has(.audience-control) { flex-wrap: wrap; }
+.site-footer small:has(.audience-control) {
+  flex-basis: 100%;
+  max-width: none;
+  text-align: left;
+}
+.site-footer [data-audience-preference]:has(.audience-control) {
+  display: block;
+  margin-top: 12px;
+}
