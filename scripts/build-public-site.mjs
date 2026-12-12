@@ -22,6 +22,7 @@ import createDOMPurify from 'dompurify';
 import { injectReleaseNotice, siteReleaseStatus } from './site-release.mjs';
 import { injectDemoNavigation } from './demo-navigation.mjs';
 import { audienceConfig } from '../site/audience-config.mjs';
+import { injectDemoMetadata } from './demo-metadata.mjs';
 
 const exec = promisify(execFile);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -303,7 +304,9 @@ for (const name of ['audience-client.js', 'audience-config.mjs', 'audience-init.
 }
 await copyFile(join(root, 'scripts/demo-navigation.css'), join(out, 'demo-navigation.css'));
 
-const pages = [];
+await mkdir(join(out, 'first-annotation'), { recursive: true });
+await copyFile(join(root, 'site/first-annotation.html'), join(out, 'first-annotation/index.html'));
+const pages = ['first-annotation/'];
 for (const name of exampleNames) {
   await run('npx', [
     'vite',
@@ -621,12 +624,16 @@ async function stampVersions(directory) {
   }
 }
 await stampVersions(out);
-// Add navigation last so every demo starts with the same return links, even
-// when its version notice lives inside a static main or beside a React root.
+// The first-use page is also downloadable: its documentation links must work from file://.
+const firstUsePath = join(out, 'first-annotation/index.html');
+await writeFile(firstUsePath, (await readFile(firstUsePath, 'utf8')).replaceAll('href="../docs/', 'href="' + baseUrl + 'docs/'));
+// Add publication metadata and navigation after compilation; independent
+// example sources keep their own layout and portable hosting contract.
 for (const name of exampleNames) {
   const demoPath = join(out, 'examples', name, 'index.html');
   const demoHtml = await readFile(demoPath, 'utf8');
-  await writeFile(demoPath, injectDemoNavigation(demoHtml, exampleCatalog[name]));
+  const metadata = injectDemoMetadata(demoHtml, exampleCatalog[name], baseUrl + 'examples/' + name + '/');
+  await writeFile(demoPath, injectDemoNavigation(metadata, exampleCatalog[name]));
 }
 // Copy ownership verification after HTML transformations so its body stays exact.
 await copyFile(join(root, 'site', 'googlecd800168743a1e13.html'), join(out, 'googlecd800168743a1e13.html'));
