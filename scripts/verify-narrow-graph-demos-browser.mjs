@@ -170,7 +170,10 @@ export async function verifyNarrowGraphDemos(page, baseUrl, output) {
       }
       // Exercise live resizing, including both layout breakpoints, without a
       // navigation that could conceal stale geometry.
-      for (const width of [320, 560, 600, 730, 768, 390, 1200]) {
+      // Check both sides of the React Flow note breakpoint with the
+      // initial desktop fit still active (704px shell plus outer spacing).
+      const boundary = name === 'react-flow-basic' ? [753, 754] : [];
+      for (const width of [320, 560, 600, 730, ...boundary, 768, 390, 1200]) {
         await page.setViewportSize({ width, height: 844 });
         await inspect(name, 'resized', width);
       }

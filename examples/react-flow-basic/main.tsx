@@ -42,6 +42,13 @@ const edges: Edge[] = [
   { id: 'ingest-review', source: 'ingest', target: 'review' },
   { id: 'review-publish', source: 'review', target: 'publish' }
 ];
+const wideNoteSizes = {
+  'flow-review': { width: 230, height: 72 },
+  'flow-edge': { width: 230, height: 72 },
+  'flow-handle': { width: 220, height: 72 }
+};
+const padding = 12;
+const wideNoteWidth = Object.values(wideNoteSizes).reduce((sum, note) => sum + note.width, 0);
 const flowLayoutDefaults = generatedSurfaceLayoutDefaults({
   anchorLabel: 'React Flow anchors',
   failOnWarnings: true,
@@ -83,18 +90,16 @@ function FlowAnnotations({ bounds }: { bounds: LayerBounds }) {
       ]
     };
   }), [flowNodes]);
-  const compact = bounds.box.width < 680;
+  // The full-size notes need 680px plus the layer's padding on both sides.
+  // Switching earlier can put the handle label over the fitted node row.
+  const compact = bounds.box.width < wideNoteWidth + 2 * padding;
   const noteSizes = useMemo(() => compact
     ? {
       'flow-review': { width: 148, height: 88 },
       'flow-edge': { width: 180, height: 86 },
       'flow-handle': { width: 148, height: 108 }
     }
-    : {
-      'flow-review': { width: 230, height: 72 },
-      'flow-edge': { width: 230, height: 72 },
-      'flow-handle': { width: 220, height: 72 }
-    }, [compact]);
+    : wideNoteSizes, [compact]);
   const targetAlignmentRef = useRef<{
     targetAlignment?: AnchorAlignmentReport;
     targetAlignmentSummary: string;
@@ -142,8 +147,10 @@ function FlowAnnotations({ bounds }: { bounds: LayerBounds }) {
       } : {
         side: 'right' as const,
         allowedSides: ['right' as const, 'top' as const, 'bottom' as const, 'left' as const],
-        offset: [18, 32],
-        crossOffset: [0, -72, 72]
+        // A resize can retain the previous zoom. Offer positions above
+        // and below the padded node row even at the widest fitted scale.
+        offset: [18, 32, 54],
+        crossOffset: [0, -72, 72, -96, 96]
       },
       subject: { shape: 'point' as const, radius: 6 },
       tone: 'info' as const
@@ -220,7 +227,7 @@ function FlowAnnotations({ bounds }: { bounds: LayerBounds }) {
         annotations={annotations}
         bounds={bounds.box}
         measure="estimate"
-        padding={12}
+        padding={padding}
         noteTabIndex={0}
         editable={{ noteHandlePosition: 'bottom-right' }}
         previewEdits
@@ -268,7 +275,7 @@ function FlowAnnotations({ bounds }: { bounds: LayerBounds }) {
             bounds: bounds.box,
             obstacles,
             noteSizes,
-            padding: 12,
+            padding,
             refinement: { passes: 2, maxCandidatesPerAnnotation: 64 }
           }, patch);
 
