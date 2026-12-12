@@ -334,6 +334,13 @@ const chooser = new JSDOM(await readFile(join(target, 'docs/context-quickstart.h
 assert(chooser.window.document.querySelector('a[href="../examples/react-incremental/"]'),
   'Guide example links must open the live demonstration, not a GitHub blob directory');
 chooser.window.close();
+for (const [demo, excerpt] of [['react-basic', 'const initialAnnotations'], ['mermaid-basic', 'prepareMermaidAnnotations(']]) {
+  const { window } = new JSDOM(await readFile(join(target, 'examples', demo, 'index.html'), 'utf8'));
+  const { document } = window;
+  assert.equal(document.querySelectorAll('.demo-intro h1').length, 1, demo);
+  assert(document.querySelector('.demo-intro code')?.textContent.includes(excerpt), demo);
+  window.close();
+}
 const catalog = new JSDOM(await readFile(join(target, 'examples/index.html'), 'utf8'));
 assert.equal(catalog.window.document.querySelectorAll('.doc-card a[href^="https://github.com/Ponchia/bronto-annotations/tree/main/examples/"]').length, 11,
   'Every demo card must provide its source and setup instructions');

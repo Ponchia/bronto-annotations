@@ -1,3 +1,32 @@
+.demo-intro {
+  box-sizing: border-box;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 24px 20px 8px;
+  color: #183540;
+  background: #f8fafc;
+  font: 16px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.demo-intro h1 {
+  margin: 0;
+  font: 650 clamp(1.35rem, 3vw, 2rem)/1.2 system-ui, sans-serif;
+}
+.demo-intro p { margin: 10px 0; max-width: 75ch; }
+.demo-intro summary, .demo-intro a {
+  padding: 10px 0;
+  cursor: pointer;
+  color: #245b70;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.demo-intro pre {
+  padding: 16px;
+  white-space: pre-wrap;
+  background: #e7eef0;
+  font: 14px/1.5 monospace;
+}
+
 /* Scope every rule: compiled examples retain their own host presentation. */
 .demo-navigation {
   box-sizing: border-box;
