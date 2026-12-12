@@ -632,13 +632,50 @@ async function stampVersions(directory) {
 }
 const firstUsePath = join(out, 'first-annotation/index.html');
 await stampVersions(out);
+// Extract excerpts from the actual runnable hosts so examples and explanations stay in sync.
+const walkthroughs = {
+  'react-basic': {
+    title: 'Annotate an SVG workflow in React',
+    text: 'The workflow and the notes share a coordinate system. The first note follows the Collect box. The second points to the decision between Collect and Publish. React keeps the notes in state and renders them in a separate AnnotationLayer.',
+    file: 'main.tsx',
+    label: 'See the two React annotation definitions',
+    snippet: /const initialAnnotations: Annotation\[\] = \[[\s\S]*?\n\];/
+  },
+  'mermaid-basic': {
+    title: 'Attach notes to a rendered Mermaid diagram',
+    text: 'Mermaid draws the flowchart and sequence diagram first. The adapter measures the resulting SVG nodes, edges and labels in the overlay coordinate system. Resize the page to see the notes follow their targets.',
+    file: 'main.ts',
+    label: 'See how the Mermaid adapter prepares the anchors',
+    snippet: /const prepared = prepareMermaidAnnotations\([\s\S]*?\n  \}\);/
+  }
+};
+
+async function addWalkthrough(html, name) {
+  const entry = walkthroughs[name];
+  if (!entry) return html;
+  const file = 'examples/' + name + '/' + entry.file;
+  const source = await readFile(join(root, file), 'utf8');
+  const snippet = source.match(entry.snippet)?.[0];
+  if (!snippet) throw new Error('Review the code excerpt for ' + file);
+  const introduction = `<section class="demo-intro" aria-labelledby="demo-heading">
+    <h1 id="demo-heading">${esc(entry.title)}</h1>
+    <p>${esc(entry.text)}</p>
+    <details><summary>${esc(entry.label)}</summary>
+      <pre><code>${esc(snippet)}</code></pre>
+      <a href="https://github.com/Ponchia/bronto-annotations/blob/main/${file}">Open the complete example source</a>
+    </details>
+  </section>`;
+  return html.replace(/<body\b[^>]*>/, (tag) => tag + introduction);
+}
+
 // Add publication metadata and navigation after compilation; independent
 // example sources keep their own layout and portable hosting contract.
 for (const name of exampleNames) {
   const demoPath = join(out, 'examples', name, 'index.html');
   const demoHtml = await readFile(demoPath, 'utf8');
   const metadata = injectDemoMetadata(demoHtml, exampleCatalog[name], baseUrl + 'examples/' + name + '/');
-  await writeFile(demoPath, injectDemoNavigation(metadata, exampleCatalog[name]));
+  const explained = await addWalkthrough(metadata, name);
+  await writeFile(demoPath, injectDemoNavigation(explained, exampleCatalog[name]));
 }
 // Copy ownership verification after HTML transformations so its body stays exact.
 await copyFile(join(root, 'site', 'googlecd800168743a1e13.html'), join(out, 'googlecd800168743a1e13.html'));
