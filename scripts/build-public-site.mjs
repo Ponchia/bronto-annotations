@@ -619,14 +619,16 @@ async function stampVersions(directory) {
         html = html.replaceAll('npm install @ponchia/annotations', releaseStatus.stableInstall);
       }
       const prefix = depth ? '../'.repeat(depth) : './';
-      await writeFile(file, injectAudience(injectReleaseNotice(html, releaseStatus, prefix), prefix));
+      // The downloadable example must also work outside this site. Give
+      // it absolute release links and keep site measurement out of the file.
+      const portable = file === firstUsePath;
+      const stamped = injectReleaseNotice(html, releaseStatus, portable ? baseUrl : prefix);
+      await writeFile(file, portable ? stamped : injectAudience(stamped, prefix));
     }
   }
 }
-await stampVersions(out);
-// The first-use page is also downloadable: its documentation links must work from file://.
 const firstUsePath = join(out, 'first-annotation/index.html');
-await writeFile(firstUsePath, (await readFile(firstUsePath, 'utf8')).replaceAll('href="../docs/', 'href="' + baseUrl + 'docs/'));
+await stampVersions(out);
 // Add publication metadata and navigation after compilation; independent
 // example sources keep their own layout and portable hosting contract.
 for (const name of exampleNames) {

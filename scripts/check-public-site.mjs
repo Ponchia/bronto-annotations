@@ -169,9 +169,10 @@ for (const rel of pages) {
 
   const audienceLoaders = [...html.querySelectorAll('script[type="module"][src]')]
     .filter((node) => node.getAttribute('src').endsWith('audience-init.js'));
-  assert.equal(audienceLoaders.length, 1, 'One restricted public-site initializer required: ' + rel);
-  assert.equal(html.querySelectorAll('[data-audience-preference]').length, 1,
-    'Every public direct entry needs one footer preference host: ' + rel);
+  const portable = rel === 'first-annotation/index.html';
+  assert.equal(audienceLoaders.length, portable ? 0 : 1, 'Unexpected audience initializer count: ' + rel);
+  assert.equal(html.querySelectorAll('[data-audience-preference]').length, portable ? 0 : 1,
+    'Unexpected preference control count: ' + rel);
   assert(html.querySelector('footer a[href$="privacy/"]'), 'Missing footer privacy link: ' + rel);
 
   // Actual example fixtures have their own layout contract, and source links
@@ -358,9 +359,9 @@ assert.equal(privacyNotice.includes('currently use Cloudflare Web Analytics'), !
 const sitemap = await readFile(join(target, 'sitemap.xml'), 'utf8');
 const measuredPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => new URL(match[1]).pathname)
-  .filter((path) => path !== '/bronto-annotations/privacy/');
+  .filter((path) => !['/bronto-annotations/privacy/', '/bronto-annotations/first-annotation/'].includes(path));
 assert.deepEqual([...audienceConfig.paths].sort(), measuredPaths.sort(),
-  'Public measurement paths must match canonical site pages; privacy is excluded');
+  'Public measurement paths must exclude privacy and the downloadable first annotation');
 assert.equal(
   createHash('sha256').update(await readFile(join(target, 'audience-client.js'))).digest('hex'),
   'c619357d0aca700c77f21797b3df8986666992e94f99e8f5682a776ca5eec891',
@@ -389,5 +390,7 @@ assert(firstUseHtml.querySelector('#controls[hidden]'));
 assert(firstUseHtml.querySelector('noscript'));
 assert(firstUseHtml.querySelector('#status[role="status"]'));
 assert.match(firstUseHtml.querySelector('script[type="module"]').textContent, /annotations@0\.9\.2\/dist\/index\.js/);
-assert.doesNotMatch(firstUseHtml.documentElement.outerHTML, /cloudflareinsights/);
+assert.doesNotMatch(firstUseHtml.documentElement.outerHTML, /cloudflareinsights|audience-/);
+assert.equal(firstUseHtml.querySelectorAll('[href^="../"], [src^="../"]').length, 0,
+  'The downloaded example must not depend on parent directories');
 firstUse.window.close();
