@@ -16,7 +16,7 @@ peer lanes.
 | Vega | `>=5.0.0 || >=6.0.0` | Vega 5 clean consumer, Vega 6 packed smoke, Vega unit tests, Vega-Lite compile test, browser example |
 | Mermaid | `>=11.0.0` | Mermaid 11 SVG extraction/browser example on Node 20 and 22; isolated Mermaid 12.1 browser consumer on Node 22 only |
 | D2 | `>=0.1.0` | D2 diagram/SVG tests and browser example |
-| React Flow | `>=12.0.0` | Public-state tests and browser example |
+| React Flow | `>=12.0.0` | React Flow 12 packed consumer and React Flow 13 development example |
 | Browsers | Modern Chromium-class SVG/DOM APIs | Mandatory Chromium Playwright verification; experimental opt-in Firefox/WebKit real editing/Worker smoke |
 
 optional peers are marked optional in `package.json`. Root imports must work
@@ -118,8 +118,10 @@ stylus usability guarantees.
   rendering.
 - Vega 6 is covered by the packed adapter browser smoke and Vega/Vega-Lite unit
   tests.
-- Mermaid 11, D2 0.1, and React Flow 12 are covered by unit tests, packed
-  adapter smoke, and browser examples.
+- Mermaid 11 and D2 0.1 are covered by unit tests, packed adapter smoke,
+  and browser examples. The packed consumer still installs React Flow 12.
+  The development build and browser example use React Flow 13 so the two
+  paths exercise different versions of the same public adapter.
 - The **next test-runner** lane is `npm run test:compatibility:test-runners-next`:
   on Node >=22.22.2 (or >=24.15), a disposable copy of the complete tracked
   repository is installed with **Vitest 5.0.3 and jsdom 30.1.2**, then runs

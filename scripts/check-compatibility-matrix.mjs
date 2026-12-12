@@ -22,7 +22,7 @@ const expectedPeers = {
 
 const expectedDevDependencyTerms = {
   '@terrastruct/d2': '0.1.',
-  '@xyflow/react': '12.',
+  '@xyflow/react': '13.',
   mermaid: '11.',
   react: '19.',
   'react-dom': '19.',
