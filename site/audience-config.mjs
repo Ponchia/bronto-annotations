@@ -1,6 +1,6 @@
 // Activate only with an accepted notice and the existing beacon retired.
 export const audienceConfig = {
-  "enabled": false,
+  "enabled": true,
   "site": "bronto-annotations",
   "origins": [
     "https://ponchia.github.io"
