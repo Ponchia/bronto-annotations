@@ -622,8 +622,11 @@ async function stampVersions(directory) {
       // The downloadable example must also work outside this site. Give
       // it absolute release links and keep site measurement out of the file.
       const portable = file === firstUsePath;
-      const stamped = injectReleaseNotice(html, releaseStatus, portable ? baseUrl : prefix);
-      await writeFile(file, portable ? stamped : injectAudience(stamped, prefix));
+      const stamped = injectReleaseNotice(html, releaseStatus, prefix);
+      const page = portable
+        ? stamped.replaceAll('href="' + prefix + 'docs/', 'href="' + baseUrl + 'docs/')
+        : injectAudience(stamped, prefix);
+      await writeFile(file, page);
     }
   }
 }
