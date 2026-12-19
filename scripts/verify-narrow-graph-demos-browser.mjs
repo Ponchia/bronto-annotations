@@ -64,17 +64,31 @@ export async function verifyNarrowGraphDemos(page, baseUrl, output) {
       });
       // Geometry alone cannot prove note readability: transparent, hidden,
       // clipped or deliberately shrunken content can fit inside its bounds.
+      // Let the browser resolve CSS color syntax, including modern color spaces.
+      const swatch = document.createElement('canvas');
+      swatch.width = swatch.height = 1;
+      const paint = swatch.getContext('2d', { willReadFrequently: true });
       const unreadableText = groups.flatMap(group =>
         [...group.querySelectorAll('.pa-annotation__title, .pa-annotation__body')].flatMap(element => {
           const style = getComputedStyle(element);
+          paint.clearRect(0, 0, 1, 1);
+          paint.fillStyle = style.color;
+          paint.fillRect(0, 0, 1, 1);
+          const transparent = paint.getImageData(0, 0, 1, 1).data[3] === 0;
           const hidden = !element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
           const clipped = element instanceof HTMLElement
             && ['hidden', 'clip'].includes(style.overflowY)
             && element.scrollHeight > element.clientHeight + 1;
-          const matrix = style.transform === 'none' ? null : new DOMMatrixReadOnly(style.transform);
-          const shrunk = matrix && Math.min(Math.hypot(matrix.a, matrix.b), Math.hypot(matrix.c, matrix.d)) < 0.75;
-          return hidden || clipped || shrunk
-            ? [`${group.dataset.annotationId}: ${element.textContent?.trim()} (hidden=${hidden}, clipped=${clipped}, shrunk=${!!shrunk})`]
+          // Remove shared host zoom and pan before measuring the note's scale.
+          const shell = element.closest('foreignObject');
+          const local = shell
+            ? DOMMatrix.fromMatrix(group.getScreenCTM()).inverse().multiply(shell.getScreenCTM())
+            : new DOMMatrix();
+          const matrix = style.transform === 'none' ? local : local.multiply(new DOMMatrixReadOnly(style.transform));
+          const scale = Math.min(Math.hypot(matrix.a, matrix.b), Math.hypot(matrix.c, matrix.d));
+          const shrunk = !Number.isFinite(scale) || scale < 0.75;
+          return hidden || clipped || shrunk || transparent
+            ? [`${group.dataset.annotationId}: ${element.textContent?.trim()} (hidden=${hidden}, clipped=${clipped}, shrunk=${shrunk}, transparent=${transparent}, scale=${scale})`]
             : [];
         })
       );
@@ -204,18 +218,27 @@ export async function verifyNarrowGraphDemos(page, baseUrl, output) {
       // Negative controls prove that readability checks reject invisible,
       // clipped and scaled text rather than only validating bounding boxes.
       if (name === 'react-flow-basic') {
-        for (const [fault, rule] of Object.entries({
-          transparent: '.pa-annotation__body { opacity: 0 !important; }',
-          hidden: '.pa-annotation__body { visibility: hidden !important; }',
-          clipped: '.pa-annotation__body { max-height: 1px !important; overflow: hidden !important; }',
-          shrunk: '.pa-annotation__body { transform: scale(0.5) !important; }'
-        })) {
+        const dark = await page.addStyleTag({ content: '.pa-annotation__body { color: rgb(15 20 0) !important; }' });
+        try {
+          await inspect(name, 'opaque-dark-paint', 1200);
+        } finally {
+          await dark.evaluate(element => element.remove());
+        }
+        for (const [fault, reason, rule] of [
+          ['opacity', 'hidden', '.pa-annotation__body { opacity: 0 !important; }'],
+          ['hidden', 'hidden', '.pa-annotation__body { visibility: hidden !important; }'],
+          ['clipped', 'clipped', '.pa-annotation__body { max-height: 1px !important; overflow: hidden !important; }'],
+          ['shrunk', 'shrunk', '.pa-annotation__body { transform: scale(0.5) !important; }'],
+          ['transparent', 'transparent', '.pa-annotation__body { color: transparent !important; }'],
+          ['zero-alpha', 'transparent', '.pa-annotation__body { color: rgb(15 20 90 / 0) !important; }'],
+          ['scaled-shell', 'shrunk', 'foreignObject.pa-annotation__note { transform: scale(0.5) !important; }']
+        ]) {
           const injected = await page.addStyleTag({ content: rule });
           let rejected = false;
           try {
             await inspect(name, `negative-${fault}`, 1200);
           } catch (error) {
-            if (!String(error).includes('unreadable note text')) throw error;
+            if (!String(error).includes('unreadable note text') || !String(error).includes(`${reason}=true`)) throw error;
             rejected = true;
           } finally {
             await injected.evaluate(element => element.remove());
