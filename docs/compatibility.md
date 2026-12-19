@@ -118,10 +118,10 @@ stylus usability guarantees.
   rendering.
 - Vega 6 is covered by the packed adapter browser smoke and Vega/Vega-Lite unit
   tests.
-- Mermaid 11 and D2 0.1 are covered by unit tests, packed adapter smoke,
-  and browser examples. The packed consumer still installs React Flow 12.
-  The development build and browser example use React Flow 13 so the two
-  paths exercise different versions of the same public adapter.
+- Mermaid 11 is covered by unit tests, packed adapter smoke and browser
+  examples. The development build and browser examples use D2 0.3 and
+  React Flow 13. The packed consumer keeps D2 0.1 and React Flow 12 to
+  exercise older versions of both adapters.
 - The **next test-runner** lane is `npm run test:compatibility:test-runners-next`:
   on Node >=22.22.2 (or >=24.15), a disposable copy of the complete tracked
   repository is installed with **Vitest 5.0.3 and jsdom 30.1.2**, then runs
