@@ -1,6 +1,6 @@
 # Annotated report
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/bronto-report/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/bronto-report/) · [Source](main.ts)
 
 Annotations over report geometry with an optional Bronto styling bridge.
 

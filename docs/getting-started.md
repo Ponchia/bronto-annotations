@@ -13,7 +13,7 @@ callout alone does not create that workflow.
 
 ## Try one note before installing
 
-Open the [single-file example](https://ponchia.github.io/bronto-annotations/first-annotation/).
+Open the [single-file example](https://docs.zeno.observer/bronto-annotations/first-annotation/).
 Change its title, hide the annotation, and reset it. The page uses the published
 **0.9.2** package, not a source checkout. It keeps the chart, input field and
 state in the host; the library places the note and renders its SVG.

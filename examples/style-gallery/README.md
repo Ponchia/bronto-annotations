@@ -1,6 +1,6 @@
 # Annotation styles
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/style-gallery/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/style-gallery/) · [Source](main.ts)
 
 A visual reference for callout variants and the optional annotation CSS.
 

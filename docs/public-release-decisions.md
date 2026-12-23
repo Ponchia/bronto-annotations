@@ -78,7 +78,7 @@ decisions so package metadata, docs, and release automation do not drift.
 The historical `0.1.x` decision to keep examples solely within the repository
 was sufficient for the initial npm release. At `0.3.x` the repo publishes a
 static, framework-independent product site and all compiled example fixtures
-using GitHub Pages: https://ponchia.github.io/bronto-annotations/.
+using GitHub Pages: https://docs.zeno.observer/bronto-annotations/.
 
 The website is generated from the existing examples and authored Markdown.
 The package still owns only annotation geometry, placements and adapters;

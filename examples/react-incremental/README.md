@@ -4,7 +4,7 @@
 [Live demo][demo] ·
 [Source](main.tsx)
 
-[demo]: https://ponchia.github.io/bronto-annotations/examples/react-incremental/
+[demo]: https://docs.zeno.observer/bronto-annotations/examples/react-incremental/
 
 Read every note in a synchronized list, edit text or geometry, inspect JSON,
 and undo committed changes with host-owned history.

@@ -1,7 +1,7 @@
 # Runnable examples
 
 [Package README](../README.md) · [First annotation](../docs/getting-started.md) ·
-[Live example catalog](https://ponchia.github.io/bronto-annotations/examples/)
+[Live example catalog](https://docs.zeno.observer/bronto-annotations/examples/)
 
 These are real host applications using public package imports, not independent
 npm packages or screenshots of an imagined API. Start with **SVG figure** or
@@ -29,18 +29,18 @@ rebuilding the package; restart the command above to build before serving again.
 
 | Example | What it demonstrates | Open |
 | --- | --- | --- |
-| [SVG figure](svg-basic/README.md) | Host-rendered SVG with notes, subjects, connectors, and layout diagnostics. | [Live](https://ponchia.github.io/bronto-annotations/examples/svg-basic/) |
-| [React annotation layer](react-basic/README.md) | A React-rendered workflow with a separate annotation SVG layer. | [Live](https://ponchia.github.io/bronto-annotations/examples/react-basic/) |
-| [Interactive annotation editor](react-incremental/README.md) | Drag and edit notes, inspect JSON, and undo committed changes with host-owned history. | [Live](https://ponchia.github.io/bronto-annotations/examples/react-incremental/) |
-| [Worker layout experiment](react-worker/README.md) | Host-owned module Worker with revision-safe results and responsive UI controls. | [Live](https://ponchia.github.io/bronto-annotations/examples/react-worker/) |
-| [React Flow diagram](react-flow-basic/README.md) | Callouts attached to public node, handle, edge, and viewport geometry. | [Live](https://ponchia.github.io/bronto-annotations/examples/react-flow-basic/) |
-| [DOM regions](dom-basic/README.md) | Annotations attached to measured regions of an ordinary HTML surface. | [Live](https://ponchia.github.io/bronto-annotations/examples/dom-basic/) |
-| [Vega and Vega-Lite](vega-basic/README.md) | Notes attached to rendered chart marks and geometry supplied by Vega. | [Live](https://ponchia.github.io/bronto-annotations/examples/vega-basic/) |
-| [Mermaid diagrams](mermaid-basic/README.md) | Annotations on actual rendered Mermaid diagram geometry. | [Live](https://ponchia.github.io/bronto-annotations/examples/mermaid-basic/) |
-| [D2 diagram](d2-basic/README.md) | Callouts on D2 compiled or rendered shape and connection geometry. | [Live](https://ponchia.github.io/bronto-annotations/examples/d2-basic/) |
-| [Annotated report](bronto-report/README.md) | Annotations over report geometry with an optional Bronto styling bridge. | [Live](https://ponchia.github.io/bronto-annotations/examples/bronto-report/) |
-| [Annotation styles](style-gallery/README.md) | A visual reference for callout variants and the optional annotation CSS. | [Live](https://ponchia.github.io/bronto-annotations/examples/style-gallery/) |
-| [Visual example index](index/README.md) | An annotated overview with links to the individual demonstration surfaces. | [Live](https://ponchia.github.io/bronto-annotations/examples/index/) |
+| [SVG figure](svg-basic/README.md) | Host-rendered SVG with notes, subjects, connectors, and layout diagnostics. | [Live](https://docs.zeno.observer/bronto-annotations/examples/svg-basic/) |
+| [React annotation layer](react-basic/README.md) | A React-rendered workflow with a separate annotation SVG layer. | [Live](https://docs.zeno.observer/bronto-annotations/examples/react-basic/) |
+| [Interactive annotation editor](react-incremental/README.md) | Drag and edit notes, inspect JSON, and undo committed changes with host-owned history. | [Live](https://docs.zeno.observer/bronto-annotations/examples/react-incremental/) |
+| [Worker layout experiment](react-worker/README.md) | Host-owned module Worker with revision-safe results and responsive UI controls. | [Live](https://docs.zeno.observer/bronto-annotations/examples/react-worker/) |
+| [React Flow diagram](react-flow-basic/README.md) | Callouts attached to public node, handle, edge, and viewport geometry. | [Live](https://docs.zeno.observer/bronto-annotations/examples/react-flow-basic/) |
+| [DOM regions](dom-basic/README.md) | Annotations attached to measured regions of an ordinary HTML surface. | [Live](https://docs.zeno.observer/bronto-annotations/examples/dom-basic/) |
+| [Vega and Vega-Lite](vega-basic/README.md) | Notes attached to rendered chart marks and geometry supplied by Vega. | [Live](https://docs.zeno.observer/bronto-annotations/examples/vega-basic/) |
+| [Mermaid diagrams](mermaid-basic/README.md) | Annotations on actual rendered Mermaid diagram geometry. | [Live](https://docs.zeno.observer/bronto-annotations/examples/mermaid-basic/) |
+| [D2 diagram](d2-basic/README.md) | Callouts on D2 compiled or rendered shape and connection geometry. | [Live](https://docs.zeno.observer/bronto-annotations/examples/d2-basic/) |
+| [Annotated report](bronto-report/README.md) | Annotations over report geometry with an optional Bronto styling bridge. | [Live](https://docs.zeno.observer/bronto-annotations/examples/bronto-report/) |
+| [Annotation styles](style-gallery/README.md) | A visual reference for callout variants and the optional annotation CSS. | [Live](https://docs.zeno.observer/bronto-annotations/examples/style-gallery/) |
+| [Visual example index](index/README.md) | An annotated overview with links to the individual demonstration surfaces. | [Live](https://docs.zeno.observer/bronto-annotations/examples/index/) |
 
 ## Verify or browse the whole collection
 

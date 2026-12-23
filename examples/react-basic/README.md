@@ -1,6 +1,6 @@
 # React annotation layer
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/react-basic/) · [Source](main.tsx)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/react-basic/) · [Source](main.tsx)
 
 A React-rendered workflow with a separate annotation SVG layer.
 

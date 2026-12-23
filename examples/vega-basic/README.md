@@ -1,6 +1,6 @@
 # Vega and Vega-Lite
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/vega-basic/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/vega-basic/) · [Source](main.ts)
 
 Notes attached to rendered chart marks and geometry supplied by Vega.
 

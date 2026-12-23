@@ -1,6 +1,6 @@
 # D2 diagram
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/d2-basic/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/d2-basic/) · [Source](main.ts)
 
 Callouts on D2 compiled or rendered shape and connection geometry.
 

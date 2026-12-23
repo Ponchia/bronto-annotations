@@ -56,7 +56,7 @@ offsets, or bounded refinement. Dense surfaces may need fewer visible notes,
 shorter text, a larger area, or editorial manual placement. The engine does
 not automatically hide low-priority notes or implement progressive disclosure.
 
-The public [placement comparison](https://ponchia.github.io/bronto-annotations/#playground)
+The public [placement comparison](https://docs.zeno.observer/bronto-annotations/#playground)
 lets you compare automatic placement with a fixed-offset baseline.
 
 ## Dragging is slow or an edit is lost
