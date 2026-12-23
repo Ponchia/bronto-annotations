@@ -87,12 +87,12 @@ const guideSummaries = {
   release: 'Maintainer reference for tags, verification, publication, and recovery.',
   'release-readiness': 'Match source and npm versions, review automated gates, and record human usability checks.',
 };
-const baseUrl = 'https://ponchia.github.io/bronto-annotations/';
+const baseUrl = 'https://docs.zeno.observer/bronto-annotations/';
 // Host-and-path-limited analytics for public GitHub Pages only. The npm
 // package, Vite example fixtures, local builds and other Ponchia sites remain
 // uninstrumented. Cloudflare Web Analytics uses no visitor tracking cookies.
 const publicAnalyticsBeacon = audienceConfig.enabled ? '' : `<script>
-  if (window.location.hostname === 'ponchia.github.io' && window.location.pathname.startsWith('/bronto-annotations/')) {
+  if (window.location.hostname === 'docs.zeno.observer' && window.location.pathname.startsWith('/bronto-annotations/')) {
     const beacon = document.createElement('script');
     beacon.type = 'module';
     beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';

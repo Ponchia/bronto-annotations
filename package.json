@@ -19,7 +19,7 @@
     "typescript",
     "connector-routing"
   ],
-  "homepage": "https://ponchia.github.io/bronto-annotations/",
+  "homepage": "https://docs.zeno.observer/bronto-annotations/",
   "bugs": {
     "url": "https://github.com/Ponchia/bronto-annotations/issues"
   },

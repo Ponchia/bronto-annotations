@@ -1,6 +1,6 @@
 # Visual example index
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/index/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/index/) · [Source](main.ts)
 
 An annotated overview with links to the individual demonstration surfaces.
 

@@ -2,11 +2,11 @@
 
 **Explain an existing chart, diagram, or interface without rebuilding it.**
 
-[Website](https://ponchia.github.io/bronto-annotations/) ·
-[First note](https://ponchia.github.io/bronto-annotations/first-annotation/) ·
-[Try placement](https://ponchia.github.io/bronto-annotations/#playground) ·
-[Try editing](https://ponchia.github.io/bronto-annotations/examples/react-incremental/) ·
-[Documentation](https://ponchia.github.io/bronto-annotations/docs/) ·
+[Website](https://docs.zeno.observer/bronto-annotations/) ·
+[First note](https://docs.zeno.observer/bronto-annotations/first-annotation/) ·
+[Try placement](https://docs.zeno.observer/bronto-annotations/#playground) ·
+[Try editing](https://docs.zeno.observer/bronto-annotations/examples/react-incremental/) ·
+[Documentation](https://docs.zeno.observer/bronto-annotations/docs/) ·
 [Support development](FUNDING.md)
 
 [![npm version](https://img.shields.io/npm/v/@ponchia/annotations)](https://www.npmjs.com/package/@ponchia/annotations)
@@ -32,7 +32,7 @@ to record what worked and where setup stopped.
 
 ## Try it before installing
 
-Open the [one-note example](https://ponchia.github.io/bronto-annotations/first-annotation/),
+Open the [one-note example](https://docs.zeno.observer/bronto-annotations/first-annotation/),
 change its title, and hide or reset the note. Save the HTML to keep a working
 example. It uses published 0.9.2 from a version-pinned CDN, so the saved file
 needs JavaScript and an internet connection. No clone, build or account is needed.
@@ -124,7 +124,7 @@ or attach a note to an [existing surface](docs/context-quickstart.md).
 Use `AnnotationLayer` from `@ponchia/annotations/react` with your application's
 `react` and `react-dom`. Start with the [complete component](docs/getting-started.md#use-it-in-react)
 or the [rendering and editing guide](docs/react-guide.md). The
-[interactive demo](https://ponchia.github.io/bronto-annotations/examples/react-incremental/)
+[interactive demo](https://docs.zeno.observer/bronto-annotations/examples/react-incremental/)
 shows host-owned editing, undo/redo, and JSON import/export.
 
 ## Adapters

@@ -1,6 +1,6 @@
 # React Flow diagram
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/react-flow-basic/) · [Source](main.tsx)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/react-flow-basic/) · [Source](main.tsx)
 
 Callouts attached to public node, handle, edge, and viewport geometry.
 

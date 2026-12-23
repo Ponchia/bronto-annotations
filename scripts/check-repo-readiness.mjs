@@ -43,7 +43,7 @@ assert.equal(lock.packages?.['']?.version, pkg.version, 'package-lock package ve
 assert.equal(pkg.private, false, 'package must remain publishable for the public npm release');
 assert.equal(pkg.repository?.type, 'git', 'package must declare git repository metadata');
 assert.equal(pkg.repository?.url, 'git+https://github.com/Ponchia/bronto-annotations.git');
-assert.equal(pkg.homepage, 'https://ponchia.github.io/bronto-annotations/');
+assert.equal(pkg.homepage, 'https://docs.zeno.observer/bronto-annotations/');
 assert.equal(pkg.bugs?.url, 'https://github.com/Ponchia/bronto-annotations/issues');
 assert.equal(pkg.publishConfig?.access, 'public', 'scoped package publish access must be explicit');
 assert.equal(pkg.publishConfig?.provenance, true, 'npm provenance must be explicit');

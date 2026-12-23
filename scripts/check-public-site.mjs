@@ -13,7 +13,7 @@ import { offersInstall } from './site-release.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const target = join(root, '_site');
-const hostname = 'https://ponchia.github.io/bronto-annotations/';
+const hostname = 'https://docs.zeno.observer/bronto-annotations/';
 const exampleCatalog = JSON.parse(await readFile(join(root, 'examples/catalog.json'), 'utf8'));
 const examples = [
   'index',
@@ -162,7 +162,7 @@ for (const rel of pages) {
   const cloudflareExpected = editorial && !audienceConfig.enabled;
   assert.equal(beacons.length, Number(cloudflareExpected), 'Unexpected analytics script in ' + rel);
   if (cloudflareExpected) {
-    assert.match(beacons[0].textContent, /window\.location\.hostname === 'ponchia\.github\.io'/);
+    assert.match(beacons[0].textContent, /window\.location\.hostname === 'docs\.zeno\.observer'/);
     assert.match(beacons[0].textContent, /window\.location\.pathname\.startsWith\('\/bronto-annotations\/\'\)/);
     assert.match(beacons[0].textContent, /beacon\.setAttribute\('data-cf-beacon'/);
   }

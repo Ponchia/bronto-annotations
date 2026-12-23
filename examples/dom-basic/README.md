@@ -1,6 +1,6 @@
 # DOM regions
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/dom-basic/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/dom-basic/) · [Source](main.ts)
 
 Annotations attached to measured regions of an ordinary HTML surface.
 

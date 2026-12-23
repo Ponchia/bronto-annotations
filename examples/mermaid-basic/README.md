@@ -1,6 +1,6 @@
 # Mermaid diagrams
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/mermaid-basic/) · [Source](main.ts)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/mermaid-basic/) · [Source](main.ts)
 
 Annotations on actual rendered Mermaid diagram geometry.
 

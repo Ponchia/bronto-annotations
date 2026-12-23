@@ -1,9 +1,9 @@
 # Documentation
 
-[Published guides](https://ponchia.github.io/bronto-annotations/docs/) ·
+[Published guides](https://docs.zeno.observer/bronto-annotations/docs/) ·
 [Runnable examples](../examples/README.md) · [Repository](../README.md)
 
-Try the [one-note browser example](https://ponchia.github.io/bronto-annotations/first-annotation/) before installing. Its downloadable HTML uses the pinned published package and needs an internet connection.
+Try the [one-note browser example](https://docs.zeno.observer/bronto-annotations/first-annotation/) before installing. Its downloadable HTML uses the pinned published package and needs an internet connection.
 
 ## Start here
 

@@ -6,7 +6,7 @@ import { injectDemoMetadata } from '../../scripts/demo-metadata.mjs';
 
 const catalog = JSON.parse(readFileSync(resolve('examples/catalog.json'), 'utf8'));
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html');
-const canonical = (name: string) => `https://ponchia.github.io/bronto-annotations/examples/${name}/`;
+const canonical = (name: string) => `https://docs.zeno.observer/bronto-annotations/examples/${name}/`;
 
 describe('compiled demo search metadata', () => {
   it.each(Object.keys(catalog))('describes %s without changing its app or assets', name => {

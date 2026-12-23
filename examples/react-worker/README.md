@@ -1,6 +1,6 @@
 # Worker layout experiment
 
-[All examples](../README.md) · [Live demo](https://ponchia.github.io/bronto-annotations/examples/react-worker/) · [Source](main.tsx)
+[All examples](../README.md) · [Live demo](https://docs.zeno.observer/bronto-annotations/examples/react-worker/) · [Source](main.tsx)
 
 Host-owned module Worker with revision-safe results and responsive UI controls.
 
