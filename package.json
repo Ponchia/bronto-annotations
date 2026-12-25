@@ -192,7 +192,7 @@
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@xyflow/react": "^13.0.3",
-    "dompurify": "3.5.1",
+    "dompurify": "3.5.2",
     "fast-check": "4.11.0",
     "jsdom": "^29.1.1",
     "knip": "^6.17.1",
