@@ -63,7 +63,7 @@
     "spdx-expression-parse": "^4.0.0",
     "ssri": "^13.0.1",
     "supports-color": "^10.2.2",
-    "tar": "8.1.7",
+    "tar": "8.2.2",
     "text-table": "~0.2.0",
     "tiny-relative-date": "^2.0.2",
     "treeverse": "^3.0.0",
@@ -75,6 +75,6 @@
     "ip-address": "10.7.4",
     "glob": "14.0.9",
     "minimatch": "11.0.12",
-    "tar": "8.1.7"
+    "tar": "8.2.2"
   }
 }
